@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin | emilynavadesign</title>
+  <link rel="stylesheet" href="https://use.typekit.net/ull2fle.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sage Green Banner/Header -->
+    <header class="sage-banner"></header>
+
+    <div class="logo-section">
+      <a href="index.html">
+        <img src="assets/emily-nava-logo3.png" alt="Emily Nava Design Logo" class="logo-img">
+      </a>
+    </div>
+
+        
+    <!-- Hamburger icon -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    
+
+    <!-- Nav menu -->
+    <nav id="navMenu" class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+    </nav>
+
+    <!-- New section just for Emily's background image -->
+<section id="emily-background" class="emily-background">
+  <h1 class="page-title">illustration • branding • design</h1>
+</section>
+
+  <section class="admin-dashboard">
+    <h2>Welcome, Emily 👋</h2>
+    <p>This is your admin dashboard. You’ll be able to add Instagram posts and manage contact form submissions here.</p>
+
+    <form class="upload-form">
+      <label>Upload new image:</label><br />
+      <input type="file" accept="image/*" />
+      <button type="submit">Upload</button>
+    </form>
+  </section>
+
+  <script>
+    // No client-side session check - server protects this route
+
+    async function logout() {
+      try {
+        const res = await fetch('/logout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+        });
+        if (res.ok) {
+          window.location.href = 'index.html';
+        } else {
+          alert('Logout failed');
+        }
+      } catch (err) {
+        console.error('Logout error:', err);
+      }
+    }
+  </script>
+</body>
+</html>

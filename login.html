@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login | emilynavadesign</title>
+  <link rel="stylesheet" href="https://use.typekit.net/ull2fle.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <a href="index.html" class="home-button">← Back to Home</a>
+  <div class="login-container" id="login-section">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" name="username" placeholder="Username" required />
+      <input type="password" id="password" name="password" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+    <p id="login-error" class="login-error" style="display: none;">Invalid credentials. Please try again.</p>
+    <p><a href="#" id="show-register">Don't have an account? Register here!</a></p>
+  </div>
+
+  <div class="login-container" id="register-section" style="display: none;">
+    <h2>Register</h2>
+    <form id="register-form">
+      <input type="text" id="reg-username" placeholder="Username" required />
+      <input type="password" id="reg-password" placeholder="Password" required />
+      <button type="submit">Register</button>
+    </form>
+    <p id="register-msg"></p>
+    <p><a href="#" id="back-to-login">← Back to Login</a></p>
+  </div>
+
+  <script>
+    // Handle login form submission
+    document.getElementById("loginForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const formData = {
+        username: document.getElementById("username").value,
+        password: document.getElementById("password").value,
+      };
+
+      try {
+        const res = await fetch("/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+          credentials: "include"
+        });
+
+        if (res.ok) {
+          window.location.href = "/admin";
+        } else {
+          document.getElementById("login-error").style.display = "block";
+        }
+      } catch (error) {
+        const errEl = document.getElementById("login-error");
+        errEl.innerText = "Server error. Please try again later.";
+        errEl.style.display = "block";
+      }
+    });
+
+    // Show register form when link clicked
+    document.getElementById("show-register").addEventListener("click", function (e) {
+      e.preventDefault();
+      document.getElementById("login-section").style.display = "none";
+      document.getElementById("register-section").style.display = "block";
+    });
+
+    document.getElementById("back-to-login").addEventListener("click", function (e) {
+      e.preventDefault();
+      document.getElementById("register-section").style.display = "none";
+      document.getElementById("login-section").style.display = "block";
+    });
+
+    // Handle registration
+    document.getElementById("register-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('reg-username').value;
+      const password = document.getElementById('reg-password').value;
+
+      const response = await fetch('/register', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ username, password })
+      });
+
+      const result = await response.text();
+      document.getElementById('register-msg').innerText = result;
+    });
+  </script>
+</body>
+</html>
